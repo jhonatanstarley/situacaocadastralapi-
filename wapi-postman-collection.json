@@ -1,0 +1,89 @@
+{
+    "info": {
+        "_postman_id": "wapi-corporativo-v1-2",
+        "name": "situacaocadastralapi v1.3",
+        "description": "API Otimizada de Consulta Cadastral com Sanitização e Erros Catalogados.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Health Check (GET)",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "http://localhost:3000/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        ""
+                    ]
+                },
+                "description": "Verifica se o servidor está online e retorna a versão."
+            },
+            "response": []
+        },
+        {
+            "name": "Consulta CPF / CNPJ (POST)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"doc\": \"32434367000100\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        ""
+                    ]
+                },
+                "description": "Realiza a consulta cadastral estruturada. Aceita documentos com ou sem pontuação."
+            },
+            "response": []
+        },
+        {
+            "name": "Teste de Erro (Documento Inválido)",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"doc\": \"123\"\n}"
+                },
+                "url": {
+                    "raw": "http://localhost:3000/",
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000",
+                    "path": [
+                        ""
+                    ]
+                },
+                "description": "Validação do cdErro 101."
+            },
+            "response": []
+        }
+    ],
+    "protocolProfileBehavior": {}
+}
